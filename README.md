@@ -11,7 +11,11 @@ Create, edit and install custom watch faces for the **Amazfit GTR 2e**, from Win
 
 ## Quick start
 
-Requires Windows 10 or 11 and Python 3.10 or later:
+**[Download ZeppFace.exe](https://github.com/sdamasoc/ZeppFace/releases/latest)** (Windows 10 or 11, nothing to
+install). Put it in its own folder: it keeps its data beside it. The program is not signed, so Windows may show a
+warning the first time.
+
+Or run it from the sources, with Python 3.10 or later:
 
 ```
 cd winapp
