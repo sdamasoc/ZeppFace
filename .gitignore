@@ -1,0 +1,30 @@
+# Allowlist: everything is ignored unless it is listed here. This folder also holds
+# private data (watch key, photos) and files of other authors (Zepp app, watch faces).
+/*
+
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/docs/
+!/winapp/
+
+/docs/*
+!/docs/*.png
+
+/winapp/*
+!/winapp/*.py
+!/winapp/README.md
+!/winapp/FACE_FORMAT.md
+!/winapp/requirements.txt
+!/winapp/build/
+/winapp/build/*
+!/winapp/build/ZeppFace.spec
+
+# Never, wherever they are
+zeppface_*
+*.bin
+*.exe
+*.log
+.env*
+__pycache__/

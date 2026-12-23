@@ -1,0 +1,2 @@
+pillow>=10
+bleak>=0.22
