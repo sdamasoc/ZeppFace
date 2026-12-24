@@ -132,6 +132,13 @@ The watch keeps only 16 bits of the number: 900001 becomes 48033. ZeppFace there
   per element.
 - CRC32 (zlib) of the whole file for `D2`, CRC16 CCITT-FALSE if the watch asks for it (`0x03`/`0x04`).
 
+## New versions
+
+At startup, ZeppFace reads the number of the latest release on GitHub. If it is newer, “Version … available” appears
+in the status bar: click it to open the download page. **Help › Check for Updates…** does the same at any time.
+Nothing is downloaded or installed automatically, and nothing about you or the watch is sent. To update, close
+ZeppFace and replace `ZeppFace.exe` in its folder: faces and settings are kept.
+
 ## Files
 
 | File | Purpose |
@@ -141,6 +148,7 @@ The watch keeps only 16 bits of the number: 900001 becomes 48033. ZeppFace there
 | `zf_watch.py` | Watch tab: search, face list, installation, log |
 | `zf_account.py` | authentication key: storage, entry, Zepp dialog |
 | `zf_help.py` | user guide, shortcuts, about |
+| `zf_update.py` | looks for a newer version on GitHub |
 | `zf_data.py` | data files, and renaming of those of earlier versions |
 | `zf_ui.py` | look: colors, buttons, fields, dialogs |
 | `wf_editor.py` | editor: selection, moves, changes, undo/redo |
@@ -195,6 +203,9 @@ ZeppFace falls back to the older mode (`02 08` / `03 08`) if the watch does not 
 - `10 D2 01` → `D3 01`; `10 D3 01` → blocks sent on 1532 in packets of `MTU − 3` bytes; the watch answers
   `10 D4 <offset LE32>` to ask for the next one; at the end: `D5` then `D6` → done.
 
+- Errors: `10 D3 47` not enough space at the start; `10 D6 56` (“unzip failed” in the Zepp app) the watch received
+  the whole face but has no room left to unpack it. The same file was accepted after deleting other faces.
+
 ## Face management (validated on a GTR 2e, firmware 1.7.3.1)
 
 After authentication, on configuration `00000003`:
@@ -216,7 +227,7 @@ because it is already connected.
 | “Amazfit service 1530 not found” | Not the right watch, or incomplete connection: try again. |
 | Completely black face on the watch, visible thumbnail | File made by an earlier version (background as 2nd image): open it in ZeppFace and install it again. |
 | “Battery too low (below 25%)” | Charge the watch. |
-| “Not enough free space on the watch” | Delete a face in the **Watch** tab. |
+| “The watch is full” | Delete a face in the **Watch** tab or on the watch, then install again. Faces with a large gauge around the screen take the most space (about 11 MB once unpacked, against 2 to 3 MB). The watch gives no way to read its free space. |
 | “The watch stopped answering (0xD0 expected)” | Most often the watch was not authenticated. Look in the log for `← Auth: 10 83 04`/`07` (wrong key) or a missing challenge. Set the Zepp key, check that Bluetooth is off on the phone, then try again. |
 | “The watch refused the authentication key (code 0x07)” | The saved key is not the one of this watch (factory key although the watch was paired with Zepp, or key of another device). Use **Get Key from Zepp Account…** and choose the line with the MAC address of the watch, or enter the key again. |
 | The Zepp account refuses the e-mail or password | It must be a Zepp account created with e-mail + password (not Google/Apple/Facebook) that has already been paired with the watch. |

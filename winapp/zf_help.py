@@ -7,7 +7,7 @@ import tkinter as tk
 
 import zf_ui as ui
 
-VERSION = "2.0"
+VERSION = "2.1"
 
 GUIDE = [
     ("Create or edit a face", [
@@ -35,7 +35,8 @@ GUIDE = [
         "No answer: bring the watch closer, turn off Bluetooth on the phone, remove the Windows pairing, then turn "
         "Bluetooth off and on in Windows.",
         "Key refused: get the key again and choose the line of the right watch.",
-        "Not enough space: delete a face in the Watch tab.",
+        "The watch is full: delete a face in the Watch tab, then install again. Faces with a large gauge around the "
+        "screen take the most space.",
         "Black face: open its file in ZeppFace and install it again."]),
 ]
 

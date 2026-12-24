@@ -18,6 +18,7 @@ import wf_builder as wb
 import wf_library
 import zf_help
 import zf_ui as ui
+import zf_update
 from wf_editor import FaceEditor
 from zf_account import KeyStore
 from zf_bars import Command, MenuBar, StatusBar
@@ -26,6 +27,7 @@ from zf_watch import WatchPanel
 
 HERE = os.path.dirname(os.path.abspath(sys.executable if getattr(sys, "frozen", False) else __file__))
 POLL = 100                      # ms
+UPDATE_DELAY = 3000             # ms after the start
 
 
 class App(ui.Kit, tk.Tk):
@@ -152,6 +154,7 @@ class App(ui.Kit, tk.Tk):
                 Command("User Guide", lambda: zf_help.show_guide(self), "F1"),
                 Command("Keyboard Shortcuts", lambda: zf_help.show_shortcuts(self)),
                 None,
+                Command("Check for Updates…", lambda: zf_update.check_now(self)),
                 Command("About ZeppFace", lambda: zf_help.show_about(self))])]
 
     def _in_watch_tab(self, run):
@@ -210,7 +213,9 @@ def main():
         with contextlib.suppress(Exception):    # sharp text on high-density screens
             import ctypes
             ctypes.windll.shcore.SetProcessDpiAwareness(1)
-    App().mainloop()
+    app = App()
+    app.after(UPDATE_DELAY, lambda: zf_update.check_quietly(app))
+    app.mainloop()
 
 
 if __name__ == "__main__":

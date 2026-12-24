@@ -8,6 +8,7 @@ Create, edit and install custom watch faces for the **Amazfit GTR 2e**, from Win
 - Add time, date, activity, weather, gauges, icons, frames, photos and GPX tracks.
 - Install, show, replace and delete the faces of the watch over Bluetooth LE, without the phone.
 - Undo/redo, live round preview, separate idle screen, work in progress kept automatically.
+- Tells you when a new version is available; nothing is downloaded automatically.
 
 ## Quick start
 

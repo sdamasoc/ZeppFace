@@ -105,6 +105,7 @@ class StatusBar(tk.Frame):
         self.watch.pack(side="left", padx=(6, 18))
         self.face = app.label(self, "", fg=ui.DIM, anchor="e")
         self.face.pack(side="right", padx=(18, 0))
+        self.update_note = app.label(self, "", fg=ui.FOCUS, cursor="hand2")
         self.percent = app.label(self, "", fg=ui.DIM, width=5, anchor="e")
         self.bar = ttk.Progressbar(self, maximum=100, length=170)
         self.message = app.label(self, "", fg=ui.DIM, anchor="w")
@@ -119,6 +120,13 @@ class StatusBar(tk.Frame):
 
     def say(self, text):
         self.message.configure(text=ui.shorten(" ".join(text.split()), 110))
+
+    def show_update(self, version, run):
+        """Clickable note that stays until the end: a newer version exists."""
+        self.update_note.configure(text=f"Version {version} available")
+        self.update_note.bind("<Button-1>", lambda _e: run())
+        if not self.update_note.winfo_manager():
+            self.update_note.pack(side="right", before=self.face, padx=(18, 0))
 
     def show_progress(self, percent=None):
         """Percentage of the operation; None: running, for an unknown time."""

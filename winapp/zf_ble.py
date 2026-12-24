@@ -64,6 +64,14 @@ def parse_auth_key(text: str):
     return raw
 
 
+# Zepp calls 0x56 "unzip failed": in practice the watch received the whole face but has no
+# room left to unpack it. The same file is accepted once other faces have been deleted.
+ERR_NO_SPACE, ERR_UNPACK = 0x47, 0x56
+WATCH_FULL = ("The watch is full: there is not enough space left for this face.\n\n"
+              "Delete a face in the Watch tab, or on the watch itself, then install this one again. "
+              "Faces with a large gauge around the screen take the most space.")
+
+
 class WatchTask:
     """One Bluetooth operation, run in its own thread: connection, authentication, work, disconnection.
 
@@ -308,7 +316,7 @@ class FaceUploader(WatchTask):
                   "number: read the face list again, then retry."})
         await self._command(bytes([CMD_START_TRANSFER, 0x01]), "D3 (start)")
         await self._confirmed(CMD_START_TRANSFER, "Transfer start refused", {
-            0x47: "Not enough free space on the watch: delete a face"})
+            ERR_NO_SPACE: WATCH_FULL})
 
     async def _send_blocks(self, block: int):
         """Sends the blocks the watch asks for, one after the other."""
@@ -348,8 +356,7 @@ class FaceUploader(WatchTask):
         await self._confirmed(CMD_COMPLETE_TRANSFER, "The watch refused the end of the transfer", timeout=FINAL_TIMEOUT)
         await self._command(bytes([CMD_FINALIZE]), "D6 (finalize)")
         await self._confirmed(CMD_FINALIZE, "The watch refused to finish", {
-            0x56: "The watch received the whole face but rejected it during its final check (code 0x56): "
-                  "its content or header is considered invalid."}, FINAL_TIMEOUT)
+            ERR_UNPACK: WATCH_FULL + "\n\nIf it still fails with more free space, the file itself is damaged."}, FINAL_TIMEOUT)
 
 
 class FaceManager(WatchTask):
